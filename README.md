@@ -1,16 +1,51 @@
-# React + Vite
+# IIIF Book Reader
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is a React-based IIIF book reader application using [Mirador 4](https://projectmirador.org/). It allows users to load and view books from the Bayerische Staatsbibliothek (BSB) by providing a book ID.
 
-Currently, two official plugins are available:
+## Prerequisites
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js (version 22 or higher recommended)
+- npm
 
-## React Compiler
+## Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1. Install Dependencies
 
-## Expanding the ESLint configuration
+To install the necessary dependencies, run:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install --legacy-peer-deps
+```
+
+**Note:** The `--legacy-peer-deps` flag is required to resolve version conflicts between `mirador@4.0.0` and `react-i18next`.
+
+### 2. Run the Development Server
+
+Start the Vite development server with:
+
+```bash
+npm run dev
+```
+
+The application will be available at `http://localhost:5173`.
+
+### 3. Run Tests
+
+The project uses [Playwright](https://playwright.dev/) for end-to-end testing.
+
+To run the tests:
+
+1. Ensure the development server is running in another terminal.
+2. Execute the tests with:
+
+```bash
+npx playwright test
+```
+
+Tests will verify that a book can be loaded by its ID and will generate a `docs/images/screenshot.png` upon completion.
+
+## Features
+
+- Load books using BSB IDs (e.g., `bsb00071107`).
+- Integrated Mirador viewer for high-quality IIIF manifest rendering.
+- Automated testing with Playwright.

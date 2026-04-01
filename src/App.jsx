@@ -9,7 +9,7 @@ function App() {
   const handleSubmit = (e) => {
     e.preventDefault()
     if (bookId.trim()) {
-      const url = `https://api.digitale-sammlungen.de/iiif-v3/presentation/v3/${bookId}/manifest`
+      const url = `https://api.digitale-sammlungen.de/iiif/presentation/v2/${bookId}/manifest`
       setManifests([url])
     }
   }
