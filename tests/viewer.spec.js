@@ -16,5 +16,5 @@ test('loads a book by ID', async ({ page }) => {
   // Give it some time to fetch and render
   await page.waitForTimeout(5000);
 
-  await page.screenshot({ path: 'screenshot.png' });
+  await page.screenshot({ path: 'docs/images/screenshot.png' });
 });
